@@ -1,4 +1,4 @@
-import { EnvConfig } from '@common/types';
+import { EnvConfig } from '@common/utilities/types';
 
 export async function getSecretValue<K extends keyof EnvConfig>(
   name: K,

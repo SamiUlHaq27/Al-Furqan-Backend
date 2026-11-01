@@ -4,6 +4,8 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { STORAGE_SERVICE } from '../../utilities/constants';
+import type { FileMetaData } from '../../utilities/types';
 
 @Entity()
 export class FileEntity {
@@ -11,14 +13,14 @@ export class FileEntity {
   id: number;
 
   @Column()
-  filename: string;
-
-  @Column()
   reference: string;
 
-  @Column()
-  url: string;
+  @Column({ type: 'character varying' })
+  storage_service: (typeof STORAGE_SERVICE)[keyof typeof STORAGE_SERVICE];
 
-  @CreateDateColumn()
+  @Column({ type: 'jsonb', nullable: true })
+  metadata?: FileMetaData;
+
+  @CreateDateColumn({ type: 'timestamptz' })
   created_at: Date;
 }

@@ -1,4 +1,4 @@
-import { EnvConfig } from '@common/types';
+import { EnvConfig } from '@common/utilities/types';
 
 declare global {
   namespace NodeJS {
