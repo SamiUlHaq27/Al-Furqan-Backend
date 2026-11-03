@@ -1,5 +1,5 @@
 import { ASYNC_LOCAL_STORAGE } from '@common/utilities/constants';
-import { LogData } from '@common/utilities/types';
+import { LogData, LogEvents } from '@common/utilities/types';
 import { createLogger, transports, format } from 'winston';
 
 export class AlFurqanLogger {
@@ -29,22 +29,22 @@ export class AlFurqanLogger {
     };
   }
 
-  log(event_id: string, message: string, data?: object, tags?: string[]) {
+  log(event_id: LogEvents, message: string, data?: object, tags?: string[]) {
     const log_data = this.prepareLogData({ event_id, message, data, tags });
     AlFurqanLogger.logger.info(log_data);
   }
 
-  error(event_id: string, message: string, data?: object, tags?: string[]) {
+  error(event_id: LogEvents, message: string, data?: object, tags?: string[]) {
     const log_data = this.prepareLogData({ event_id, message, data, tags });
     AlFurqanLogger.logger.error(log_data);
   }
 
-  warn(event_id: string, message: string, data?: object, tags?: string[]) {
+  warn(event_id: LogEvents, message: string, data?: object, tags?: string[]) {
     const log_data = this.prepareLogData({ event_id, message, data, tags });
     AlFurqanLogger.logger.warn(log_data);
   }
 
-  debug(event_id: string, message: string, data?: object, tags?: string[]) {
+  debug(event_id: LogEvents, message: string, data?: object, tags?: string[]) {
     const log_data = this.prepareLogData({ event_id, message, data, tags });
     AlFurqanLogger.logger.debug(log_data);
   }

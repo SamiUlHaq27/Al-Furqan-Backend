@@ -1,0 +1,4 @@
+export const COMMS_LOG_EVENTS = {
+  EMAIL_TEMPLATE_NOT_DEFINED: 'COM001',
+  FAILED_TO_SEND_EMAIL: 'COM002',
+} as const;

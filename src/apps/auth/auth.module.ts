@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { AuthController } from './flows/endpoints';
+import { RegisterController } from './flows/endpoints';
 
 @Module({
-  controllers: [AuthController],
+  controllers: [RegisterController],
 })
 export class AuthModule {}

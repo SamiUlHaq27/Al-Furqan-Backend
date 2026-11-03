@@ -2,3 +2,12 @@ export const AUTH_METHODS = {
   PASSWORD: 'password',
   GOOGLE_OAUTH_2: 'google-oauth-2',
 } as const;
+
+export const OTP_STATUSES = {
+  PENDING: 'pending',
+  CLAIMED: 'claimed',
+} as const;
+
+export const AUTH_LOG_EVENTS = {
+  TOO_MANY_OTP_TRIES: 'AUT001',
+} as const;

@@ -4,6 +4,7 @@ import {
   MaxFileSizeValidator,
   ParseFilePipe,
   Post,
+  ServiceUnavailableException,
   UploadedFile,
   UseInterceptors,
   Version,
@@ -32,7 +33,7 @@ export class MediaController {
     file: Express.Multer.File,
   ) {
     const data = await this.media_feature.uploadFile(file);
-    if (data) return { success: true };
-    else return { success: false };
+    if (!data) throw new ServiceUnavailableException();
+    return { data: data };
   }
 }

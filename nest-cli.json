@@ -5,6 +5,13 @@
   "compilerOptions": {
     "builder": "swc",
     "typeCheck": true,
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "assets": [
+      {
+        "include": "**/*.tmp.hbs",
+        "outDir": "dis/email-templates",
+        "watchAssets": true
+      }
+    ]
   }
 }

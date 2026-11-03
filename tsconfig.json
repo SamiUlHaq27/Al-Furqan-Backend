@@ -22,6 +22,7 @@
     "paths": {
       "@common/*": ["./src/common/*"],
       "@auth": ["./src/apps/auth"],
+      "@comms": ["./src/apps/comms"],
       "@media": ["./src/apps/media"]
     }
   }

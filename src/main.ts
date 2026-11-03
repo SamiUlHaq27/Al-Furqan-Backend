@@ -2,7 +2,11 @@ process.env.TZ = 'UTC';
 
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
-import { INestApplication, VersioningType } from '@nestjs/common';
+import {
+  INestApplication,
+  ValidationPipe,
+  VersioningType,
+} from '@nestjs/common';
 
 async function configure(app: INestApplication) {
   app.enableVersioning({
@@ -12,6 +16,8 @@ async function configure(app: INestApplication) {
   });
 
   app.useSecurityHeaders();
+
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 }
 
 async function bootstrap() {

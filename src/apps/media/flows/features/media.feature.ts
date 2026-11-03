@@ -5,7 +5,7 @@ import { Repository } from 'typeorm';
 import { FileEntity } from '../entities';
 import { FailedToUploadFileException } from '../../utilities/exceptions';
 import { AlFurqanLogger } from '@common/classes';
-import { MediaLogEvents } from '../../utilities/constants';
+import { MEDIA_LOG_EVENTS } from '../../utilities/constants';
 
 @Injectable()
 export class MediaFeature {
@@ -28,20 +28,20 @@ export class MediaFeature {
     const { buffer, ...other_data } = file;
     if (res instanceof FailedToUploadFileException) {
       this.logger.error(
-        MediaLogEvents.FAILED_TO_UPLOAD_FILE,
+        MEDIA_LOG_EVENTS.FAILED_TO_UPLOAD_FILE,
         res?.message,
         { file: other_data, error: res?.data },
         ['supabase', 'standardUpload'],
       );
 
-      throw new ServiceUnavailableException(`Failed to upload file`);
+      return false;
     } else {
       const file = await this.file_repository.save({
         reference: res?.reference,
         storage_service: 'supabase',
       });
       this.logger.debug(
-        MediaLogEvents.FILE_UPLOADED_SUCCESSFULLY,
+        MEDIA_LOG_EVENTS.FILE_UPLOADED_SUCCESSFULLY,
         'Completed file upload',
         { file: other_data },
         ['supabase', 'standardUpload'],
