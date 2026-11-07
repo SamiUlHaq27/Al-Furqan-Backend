@@ -7,3 +7,5 @@ export class RegisterPasswordAccountBodyDto {
   @IsString()
   password: string;
 }
+
+export class LoginWithPasswordBodyDto extends RegisterPasswordAccountBodyDto {}

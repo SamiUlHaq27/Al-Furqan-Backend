@@ -8,6 +8,10 @@ export const OTP_STATUSES = {
   CLAIMED: 'claimed',
 } as const;
 
+export const OTP_PURPOSE = {
+  USER_REGISTRATION: 'user_registration',
+} as const;
+
 export const AUTH_LOG_EVENTS = {
   TOO_MANY_OTP_TRIES: 'AUT001',
 } as const;

@@ -4,7 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { OTP_STATUSES } from '../../utilities';
+import { OTP_PURPOSE, OTP_STATUSES } from '../../utilities';
 
 @Entity('tbl_otp')
 export class OTPEntity {
@@ -19,6 +19,9 @@ export class OTPEntity {
 
   @Column({ type: 'character varying' })
   status: (typeof OTP_STATUSES)[keyof typeof OTP_STATUSES];
+
+  @Column({ type: 'character varying' })
+  purpose: (typeof OTP_PURPOSE)[keyof typeof OTP_PURPOSE];
 
   @CreateDateColumn({ type: 'timestamptz' })
   created_at: Date;

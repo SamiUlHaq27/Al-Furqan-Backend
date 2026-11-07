@@ -5,6 +5,10 @@ export const ENV_SCHEMA = z.object({
     .enum(['development', 'staging', 'production'])
     .default('development'),
   BASE_URL: z.string().default('http://localhost:3000'),
+  WEBSITE_BASE_URL: z.string().default('http://localhost:4000'),
+  WEBSITE_VERIFICATION_LINK_PATH: z
+    .string()
+    .default('auth/otp/verify-with-token'),
 
   DATABASE_HOST: z.string().default('localhost'),
   DATABASE_PORT: z.coerce.number().default(5432),
@@ -28,4 +32,10 @@ export const ENV_SCHEMA = z.object({
   JWT_VERIFICATION_URL_SECRET: z
     .string()
     .default('kqNy4H1YjLRm2ppxgVrB1szjkmdZuQeCmOPbTu6MSDY='),
+  JWT_ACCESS_TOKEN_SECRET: z
+    .string()
+    .default('O3bK7nmbPvzpvdE1T9Ugo6Q6f1ehBJG2uuXpmIqcSYY=='),
+  JWT_REFRESH_TOKEN_SECRET: z
+    .string()
+    .default('a/4JEL0KlCCVwAxHE6SDw74eyiwPv2fp7iw4/F1QsDQ=='),
 });

@@ -3,7 +3,13 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { OTPEntity } from '../entities';
 import { MoreThan, Repository } from 'typeorm';
 import { getRandomValue, getSecretValue } from '@common/utilities/helpers';
-import { OTPTooManyAttemptsException } from '../../utilities';
+import {
+  InvalidOTPException,
+  OTP_PURPOSE,
+  OTPExpiredException,
+  UserRegistrationJwtPayloadInt,
+  OTPTooManyAttemptsException,
+} from '../../utilities';
 import { sign } from 'jsonwebtoken';
 
 @Injectable()
@@ -12,7 +18,11 @@ export class OTPOperation {
     @InjectRepository(OTPEntity)
     private readonly otp_repository: Repository<OTPEntity>,
   ) {}
-  async createOTP(target: string) {
+
+  async createOTP(
+    target: string,
+    purpose: (typeof OTP_PURPOSE)[keyof typeof OTP_PURPOSE],
+  ) {
     let code = getRandomValue(6, { numbers: true });
 
     let count = 0;
@@ -40,6 +50,7 @@ export class OTPOperation {
     const otp = await this.otp_repository.save({
       code: code,
       target: target,
+      purpose: purpose,
       status: 'pending',
       expires_at: expires_at,
     });
@@ -47,12 +58,36 @@ export class OTPOperation {
     return otp;
   }
 
-  async createEmailVerificationLink(otp: OTPEntity, resolving_path: string) {
+  async createEmailVerificationLink(email: string) {
+    const payload: UserRegistrationJwtPayloadInt = {
+      email: email,
+    };
     const token = sign(
-      { target: otp?.target, code: otp?.code },
+      payload,
       await getSecretValue('JWT_VERIFICATION_URL_SECRET'),
     );
 
-    return `${await getSecretValue('BASE_URL')}/${resolving_path}?token=${token}`;
+    return `${await getSecretValue('WEBSITE_BASE_URL')}/${await getSecretValue('WEBSITE_VERIFICATION_LINK_PATH')}?token=${token}`;
+  }
+
+  async verifyOTP(
+    email: string,
+    code: string,
+    purpose: (typeof OTP_PURPOSE)[keyof typeof OTP_PURPOSE],
+  ) {
+    const otp = await this.otp_repository.findOne({
+      where: {
+        code: code,
+        target: email,
+        purpose: purpose,
+      },
+    });
+    if (!otp) return new InvalidOTPException({ message: 'Invalid OTP' });
+    if (new Date() > otp?.expires_at)
+      return new OTPExpiredException({ message: 'OTP expired' });
+    otp.status = 'claimed';
+    await this.otp_repository.save(otp);
+
+    return true;
   }
 }

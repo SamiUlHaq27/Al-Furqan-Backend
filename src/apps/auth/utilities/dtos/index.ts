@@ -1,2 +1,2 @@
-export * from './auth.dto';
+export * from './otp.dto';
 export * from './register.dto';
