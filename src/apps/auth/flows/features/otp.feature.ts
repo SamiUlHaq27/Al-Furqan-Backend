@@ -17,7 +17,7 @@ import {
 import { AlFurqanLogger } from '@common/classes';
 import { EMAIL_EVENTS, EmailEventData } from '@comms';
 import { RegisterOperation } from '../operations';
-import { verify } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import { getSecretValue } from '@common/utilities/helpers';
 
 @Injectable()
@@ -55,6 +55,8 @@ export class OTPFeature {
         event: 'user.signup_email_confirmation',
         otp: otp?.code,
         verification_url: verification_link,
+        expires_in: '3 minutes',
+        user_email: user_email,
       },
     };
     this.event_emitter.emit(
@@ -92,7 +94,7 @@ export class OTPFeature {
 
   async verifyLink(bd: VerifyRegistrationTokenBodyDto) {
     try {
-      const decoded = verify(
+      const decoded = jwt.verify(
         bd?.jwt,
         await getSecretValue('JWT_VERIFICATION_URL_SECRET'),
       ) as UserRegistrationJwtPayloadInt;

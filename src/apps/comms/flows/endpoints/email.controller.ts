@@ -9,7 +9,7 @@ export class EmailController {
   constructor(private readonly email_feature: EmailFeature) {}
 
   @OnEvent(EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION)
-  handleOrderCreatedEvent(payload: EmailEventData) {
-    this.email_feature.sendEmail(payload);
+  async handleOrderCreatedEvent(payload: EmailEventData) {
+    await this.email_feature.sendEmail(payload);
   }
 }

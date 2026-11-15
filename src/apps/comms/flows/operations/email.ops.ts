@@ -7,26 +7,29 @@ import nodemailer, {
   SMTPTransportOptions,
   NodemailerError,
 } from 'nodemailer';
-import { getSecretValue } from '@common/utilities/helpers';
 import { NodeMailerExceptionException } from '../../utilities/exceptions';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class EmailOperations implements OnModuleInit {
   private readonly logger = new AlFurqanLogger(this.constructor.name);
   private transport: Mail<SMTPSentMessageInfo, SMTPTransportOptions>;
 
+  constructor(private readonly config_service: ConfigService) {}
+
   async onModuleInit() {
     this.transport = nodemailer.createTransport({
-      host: await getSecretValue('EMAIL_HOST'),
-      port: await getSecretValue('EMAIL_PORT'),
+      host: this.config_service.get('EMAIL_HOST'),
+      port: this.config_service.get('EMAIL_PORT'),
       secure: true,
-      requireTLS: true,
       auth: {
-        user: await getSecretValue('EMAIL_USER'),
-        pass: await getSecretValue('EMAIL_PASSWORD'),
+        user: this.config_service.get('EMAIL_USER'),
+        pass: this.config_service.get('EMAIL_PASSWORD'),
       },
       tls: {
-        rejectUnauthorized: await getSecretValue('EMAIL_REJECT_UNAUTHORIZED'),
+        rejectUnauthorized: this.config_service.get(
+          'EMAIL_REJECT_UNAUTHORIZED',
+        ),
       },
     });
   }

@@ -4,7 +4,7 @@ import {
   LoginWithPasswordBodyDto,
 } from '../../utilities';
 import { AuthOperation } from '../operations/auth.ops';
-import { sign } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import { getSecretValue } from '@common/utilities/helpers';
 
 @Injectable()
@@ -22,12 +22,12 @@ export class AuthFeature {
     }
 
     const tokens_payload: AuthJwtTokenPayloadInt = { auth_id: auth?.id };
-    const access_token = sign(
+    const access_token = jwt.sign(
       tokens_payload,
       await getSecretValue('JWT_ACCESS_TOKEN_SECRET'),
       { expiresIn: 300 },
     );
-    const refresh_token = sign(
+    const refresh_token = jwt.sign(
       tokens_payload,
       await getSecretValue('JWT_REFRESH_TOKEN_SECRET'),
       { expiresIn: 600 },

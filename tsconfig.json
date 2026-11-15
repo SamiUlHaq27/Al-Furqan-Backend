@@ -20,6 +20,7 @@
     "strictPropertyInitialization": false,
     "types": ["vitest/globals", "node", "multer"],
     "paths": {
+      "@metadata": ["./src/metadata.ts"],
       "@common/*": ["./src/common/*"],
       "@auth": ["./src/apps/auth"],
       "@comms": ["./src/apps/comms"],

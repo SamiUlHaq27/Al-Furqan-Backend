@@ -11,6 +11,7 @@ export class OTPEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
+  /** The email or phone number or reference to any source where this otp will be sent. */
   @Column()
   target: string;
 

@@ -27,7 +27,7 @@ export const ENV_SCHEMA = z.object({
   EMAIL_PASSWORD: z.coerce.string(),
   EMAIL_REJECT_UNAUTHORIZED: z
     .enum(['true', 'false'])
-    .transform((v) => v == 'true'),
+    .transform((v) => v === 'true'),
 
   JWT_VERIFICATION_URL_SECRET: z
     .string()

@@ -19,7 +19,7 @@ export class AuthEntity {
   @Column({ nullable: true })
   password?: string;
 
-  @Column({ type: 'character varying', array: true })
+  @Column({ type: 'character varying', array: true, default: '{}' })
   enabled_auth_types: AuthType[];
 
   @OneToOne(() => UserEntity)

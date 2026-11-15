@@ -1,6 +1,9 @@
-import { AlFurqanLogger } from '@common/classes';
-import { Injectable } from '@nestjs/common';
-import { EmailEventData } from '../../utilities/types';
+import { AlFurqanLogger, AppConstants } from '@common/classes';
+import { Injectable, NotImplementedException } from '@nestjs/common';
+import {
+  EmailEventData,
+  UserSignupEmailVerificationEmailTemplateInt,
+} from '../../utilities/types';
 import {
   EMAIL_DEFAULTS,
   EMAIL_EVENTS,
@@ -13,7 +16,7 @@ import {
 import { join as joinPath } from 'path';
 import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
-import { compile } from 'handlebars';
+import handlebars from 'handlebars';
 import { EmailOperations } from '../operations';
 
 @Injectable()
@@ -31,8 +34,27 @@ export class EmailFeature {
       return false;
     }
 
-    const compiled = compile(email_template);
-    const rendered = compiled(email_event?.data);
+    const compiled = handlebars.compile(email_template);
+    let rendered: string;
+    if (
+      email_event?.data?.event === EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION
+    ) {
+      rendered = compiled({
+        appName: 'Al-Furqan',
+        currentYear: new Date().getFullYear(),
+        logoUrl:
+          'https://jaaulwmunuhaexcyebek.supabase.co/storage/v1/object/public/Public-Bucket/Al-Furqan%20Logo-470x470-modified.png',
+        supportEmail: 'support@al-furqan.dev',
+        userEmail: email_event?.data?.user_email,
+        verificationCode: email_event?.data?.otp,
+        verificationUrl: email_event?.data?.verification_url,
+        expiresIn: email_event?.data?.expires_in,
+        userName: email_event?.data?.user_email?.split('@')?.at(0),
+      } as UserSignupEmailVerificationEmailTemplateInt);
+    } else {
+      throw new NotImplementedException();
+    }
+
     const res = this.email_operations.sendEmail({
       to: email_event?.to,
       subject:
@@ -58,7 +80,12 @@ export class EmailFeature {
       });
     }
 
-    const path = joinPath('email-templates', template_name + '.tmp.hbs');
+    const path = joinPath(
+      AppConstants.ROOT_DIR,
+      'static',
+      'email-templates',
+      template_name + '.tmp.hbs',
+    );
     if (!existsSync(path)) {
       return new EmailTemplateNotDefinedException({
         message: 'Email template not found at defined path.',

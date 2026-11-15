@@ -10,7 +10,7 @@ import {
   UserRegistrationJwtPayloadInt,
   OTPTooManyAttemptsException,
 } from '../../utilities';
-import { sign } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 @Injectable()
 export class OTPOperation {
@@ -62,9 +62,10 @@ export class OTPOperation {
     const payload: UserRegistrationJwtPayloadInt = {
       email: email,
     };
-    const token = sign(
+    const token = jwt.sign(
       payload,
       await getSecretValue('JWT_VERIFICATION_URL_SECRET'),
+      { expiresIn: 180 },
     );
 
     return `${await getSecretValue('WEBSITE_BASE_URL')}/${await getSecretValue('WEBSITE_VERIFICATION_LINK_PATH')}?token=${token}`;
