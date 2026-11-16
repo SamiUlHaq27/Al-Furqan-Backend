@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { EMAIL_EVENTS } from '../../utilities/constants';
-import type { EmailEventData } from '../../utilities/types';
+import { EMAIL_EVENTS } from '../utilities/constants';
+import type { EmailEventData } from '../utilities/types';
 import { EmailFeature } from '../features/email.feature';
 
 @Controller('email')

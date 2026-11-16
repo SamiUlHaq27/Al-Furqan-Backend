@@ -4,7 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { OTP_PURPOSE, OTP_STATUSES } from '../../utilities';
+import { OTP_PURPOSE, OTP_STATUSES } from '../utilities';
 
 @Entity('tbl_otp')
 export class OTPEntity {

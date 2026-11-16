@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { MediaController } from './flows/endpoints';
+import { MediaController } from './endpoints';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { FileEntity } from './flows/entities';
-import { SupabaseOperations } from './flows/operations';
-import { MediaFeature } from './flows/features';
+import { FileEntity } from './entities';
+import { SupabaseOperations } from './operations';
+import { MediaFeature } from './features';
 
 @Module({
   imports: [TypeOrmModule.forFeature([FileEntity])],

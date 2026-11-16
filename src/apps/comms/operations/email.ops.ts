@@ -7,7 +7,7 @@ import nodemailer, {
   SMTPTransportOptions,
   NodemailerError,
 } from 'nodemailer';
-import { NodeMailerExceptionException } from '../../utilities/exceptions';
+import { NodeMailerExceptionException } from '../utilities/exceptions';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()

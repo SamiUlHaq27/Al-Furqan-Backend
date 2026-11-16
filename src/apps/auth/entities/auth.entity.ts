@@ -5,7 +5,7 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { AuthType } from '../../utilities/types';
+import { AuthType } from '../utilities/types';
 import { UserEntity } from './user.entity';
 
 @Entity({ name: 'tbl_auth' })

@@ -10,11 +10,10 @@ This document outlines the modular, domain-driven project structure for our REST
 src/
 ├── apps/
 │   ├── auth/
-│   │   ├── flows/
-│   │   │   ├── endpoints/
-│   │   │   ├── features/
-│   │   │   ├── operations/
-│   │   │   └── entities/
+│   │   ├── endpoints/
+│   │   ├── features/
+│   │   ├── operations/
+│   │   ├── entities/
 │   │   ├── utilities/
 │   │   │   ├── types/
 │   │   │   ├── constants/
@@ -41,9 +40,8 @@ src/
 
 Each domain within `src/apps/[domain]/` is organized into three core divisions:
 
-### A. The Execution Core (`flows/`)
+### A. The Execution Core
 
-The `flows/` directory encapsulates all runtime execution and state transitions.
 
 | Subdirectory      | Responsibility                           | Rules & Boundaries                                                                                                                                                                                     |
 | :---------------- | :--------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -87,7 +85,7 @@ To maintain high cohesion and low coupling:
    - Features orchestrate Operations.
    - Operations interact with Entities and Repositories.
 2. **Horizontal Isolation:**
-   - Code in `apps/billing` should not reach into `apps/auth/flows/operations` directly.
+   - Code in `apps/billing` should not reach into `apps/auth/operations` directly.
    - Cross-domain interaction should occur via designated public feature contracts, shared events, or interfaces.
 3. **Common Layer Independence:**
    - `common/` must **never** import from `apps/`.
@@ -116,9 +114,9 @@ apps/auth/policies/guards/auth.guard.ts  ──(Exported by AuthModule)──>  
 
 When creating a new endpoint or feature:
 
-1. **Define Entities:** Add/update schema in `flows/entities/`.
+1. **Define Entities:** Add/update schema in `entities/`.
 2. **Define Utilities:** Declare DTO interfaces and payload shapes in `utilities/interfaces/` or `utilities/types/`.
-3. **Build Operations:** Implement atomic logic in `flows/operations/`.
-4. **Assemble Feature:** Compose the operations in `flows/features/`.
-5. **Expose Endpoint:** Map the route, status codes, and permissions in `flows/endpoints/`.
+3. **Build Operations:** Implement atomic logic in `operations/`.
+4. **Assemble Feature:** Compose the operations in `features/`.
+5. **Expose Endpoint:** Map the route, status codes, and permissions in `endpoints/`.
 6. **Apply Policies:** Attach domain-level guards, validators, or filters in `policies/` if not globally configured.

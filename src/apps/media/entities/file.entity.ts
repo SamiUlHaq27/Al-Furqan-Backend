@@ -4,8 +4,8 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { STORAGE_SERVICE } from '../../utilities/constants';
-import type { FileMetaData } from '../../utilities/types';
+import { STORAGE_SERVICE } from '../utilities/constants';
+import type { FileMetaData } from '../utilities/types';
 
 @Entity()
 export class FileEntity {

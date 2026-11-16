@@ -13,7 +13,7 @@ import {
   OTPTooManyAttemptsException,
   VerifyOTPBodyDto,
   VerifyRegistrationTokenBodyDto,
-} from '../../utilities';
+} from '../utilities';
 import { AlFurqanLogger } from '@common/classes';
 import { EMAIL_EVENTS, EmailEventData } from '@comms';
 import { RegisterOperation } from '../operations';

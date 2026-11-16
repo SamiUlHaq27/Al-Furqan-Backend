@@ -3,9 +3,9 @@ import { SupabaseOperations } from '../operations';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { FileEntity } from '../entities';
-import { FailedToUploadFileException } from '../../utilities/exceptions';
+import { FailedToUploadFileException } from '../utilities/exceptions';
 import { AlFurqanLogger } from '@common/classes';
-import { MEDIA_LOG_EVENTS } from '../../utilities/constants';
+import { MEDIA_LOG_EVENTS } from '../utilities/constants';
 
 @Injectable()
 export class MediaFeature {

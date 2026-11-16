@@ -6,7 +6,7 @@ import {
   AuthType,
   hashPassword,
   UserAlreadyExistException,
-} from '../../utilities';
+} from '../utilities';
 
 @Injectable()
 export class RegisterOperation {

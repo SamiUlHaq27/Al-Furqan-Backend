@@ -9,7 +9,7 @@ import {
   OTPExpiredException,
   UserRegistrationJwtPayloadInt,
   OTPTooManyAttemptsException,
-} from '../../utilities';
+} from '../utilities';
 import jwt from 'jsonwebtoken';
 
 @Injectable()

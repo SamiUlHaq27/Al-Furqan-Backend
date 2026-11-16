@@ -7,7 +7,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuthEntity } from '../entities';
-import { verifyPassword } from '../../utilities';
+import { verifyPassword } from '../utilities';
 
 @Injectable()
 export class AuthOperation {

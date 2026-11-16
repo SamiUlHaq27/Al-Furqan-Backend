@@ -1,8 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import {
-  AuthJwtTokenPayloadInt,
-  LoginWithPasswordBodyDto,
-} from '../../utilities';
+import { AuthJwtTokenPayloadInt, LoginWithPasswordBodyDto } from '../utilities';
 import { AuthOperation } from '../operations/auth.ops';
 import jwt from 'jsonwebtoken';
 import { getSecretValue } from '@common/utilities/helpers';

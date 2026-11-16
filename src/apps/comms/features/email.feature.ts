@@ -3,16 +3,16 @@ import { Injectable, NotImplementedException } from '@nestjs/common';
 import {
   EmailEventData,
   UserSignupEmailVerificationEmailTemplateInt,
-} from '../../utilities/types';
+} from '../utilities/types';
 import {
   EMAIL_DEFAULTS,
   EMAIL_EVENTS,
   EMAIL_TEMPLATES,
-} from '../../utilities/constants';
+} from '../utilities/constants';
 import {
   EmailTemplateNotDefinedException,
   NodeMailerExceptionException,
-} from '../../utilities/exceptions';
+} from '../utilities/exceptions';
 import { join as joinPath } from 'path';
 import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';

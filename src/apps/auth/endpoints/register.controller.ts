@@ -1,5 +1,5 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { RegisterPasswordAccountBodyDto } from '../../utilities';
+import { RegisterPasswordAccountBodyDto } from '../utilities';
 import { RegisterFeature } from '../features';
 
 @Controller('auth/register')

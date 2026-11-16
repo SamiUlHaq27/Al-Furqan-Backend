@@ -2,7 +2,7 @@ import { ConflictException, Injectable } from '@nestjs/common';
 import {
   RegisterPasswordAccountBodyDto,
   UserAlreadyExistException,
-} from '../../utilities';
+} from '../utilities';
 import { OTPFeature } from './otp.feature';
 import { RegisterOperation } from '../operations';
 

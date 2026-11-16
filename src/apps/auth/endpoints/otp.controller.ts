@@ -1,8 +1,5 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import {
-  VerifyOTPBodyDto,
-  VerifyRegistrationTokenBodyDto,
-} from '../../utilities';
+import { VerifyOTPBodyDto, VerifyRegistrationTokenBodyDto } from '../utilities';
 import { OTPFeature } from '../features/otp.feature';
 
 @Controller('auth/otp')

@@ -1,8 +1,8 @@
 import { getSecretValue } from '@common/utilities/helpers';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { SupabaseFileCategory } from '../../utilities/types/media.type';
-import { FailedToUploadFileException } from '../../utilities/exceptions';
+import { SupabaseFileCategory } from '../utilities/types/media.type';
+import { FailedToUploadFileException } from '../utilities/exceptions';
 
 @Injectable()
 export class SupabaseOperations implements OnModuleInit {
