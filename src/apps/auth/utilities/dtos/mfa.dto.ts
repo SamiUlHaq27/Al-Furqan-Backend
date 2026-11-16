@@ -1,7 +1,7 @@
 import { IsEmail, IsIn, IsJWT, IsNotEmpty, IsString } from 'class-validator';
 import { OTP_PURPOSE } from '../constants';
 
-export class VerifyOTPBodyDto {
+export class VerifySignupEmailOTPBodyDto {
   @IsString()
   @IsNotEmpty()
   code: string;
@@ -13,7 +13,7 @@ export class VerifyOTPBodyDto {
   email: string;
 }
 
-export class VerifyRegistrationTokenBodyDto {
+export class VerifySignupEmailTokenBodyDto {
   @IsJWT()
   jwt: string;
 }

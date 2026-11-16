@@ -18,18 +18,7 @@ export class AuthFeature {
       throw auth;
     }
 
-    const tokens_payload: AuthJwtTokenPayloadInt = { auth_id: auth?.id };
-    const access_token = jwt.sign(
-      tokens_payload,
-      await getSecretValue('JWT_ACCESS_TOKEN_SECRET'),
-      { expiresIn: 300 },
-    );
-    const refresh_token = jwt.sign(
-      tokens_payload,
-      await getSecretValue('JWT_REFRESH_TOKEN_SECRET'),
-      { expiresIn: 600 },
-    );
-
-    return { access_token: access_token, refresh_token: refresh_token };
+    const tokens = await this.auth_operation.generateTokens(auth);
+    return tokens;
   }
 }

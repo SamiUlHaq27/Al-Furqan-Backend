@@ -10,7 +10,7 @@ export default async () => {
     '@nestjs/swagger': {
       models: [
         [
-          import('./apps/auth/utilities/dtos/otp.dto.js'),
+          import('./apps/auth/utilities/dtos/mfa.dto.js'),
           {
             VerifyOTPBodyDto: {
               code: { required: true, type: () => String },
@@ -23,7 +23,7 @@ export default async () => {
           },
         ],
         [
-          import('./apps/auth/utilities/dtos/register.dto.js'),
+          import('./apps/auth/utilities/dtos/account.dto.js'),
           {
             RegisterPasswordAccountBodyDto: {
               email: { required: true, type: () => String, format: 'email' },
@@ -121,11 +121,11 @@ export default async () => {
           { AuthController: { loginWithPassword: {} } },
         ],
         [
-          import('./apps/auth/endpoints/otp.controller.js'),
+          import('./apps/auth/endpoints/mfa.controller.js'),
           { OTPController: { verifyOTP: {}, verifyOTPWithToken: {} } },
         ],
         [
-          import('./apps/auth/endpoints/register.controller.js'),
+          import('./apps/auth/endpoints/account.controller.js'),
           { RegisterController: { registerPasswordBasedAccount: {} } },
         ],
       ],

@@ -7,7 +7,9 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuthEntity } from '../entities';
-import { verifyPassword } from '../utilities';
+import { AuthJwtTokenPayloadInt, verifyPassword } from '../utilities';
+import { getSecretValue } from '@common/utilities/helpers';
+import jwt from 'jsonwebtoken';
 
 @Injectable()
 export class AuthOperation {
@@ -34,5 +36,21 @@ export class AuthOperation {
     }
 
     return auth;
+  }
+
+  async generateTokens(auth: AuthEntity) {
+    const tokens_payload: AuthJwtTokenPayloadInt = { auth_id: auth?.id };
+    const access_token = jwt.sign(
+      tokens_payload,
+      await getSecretValue('JWT_ACCESS_TOKEN_SECRET'),
+      { expiresIn: 300 },
+    );
+    const refresh_token = jwt.sign(
+      tokens_payload,
+      await getSecretValue('JWT_REFRESH_TOKEN_SECRET'),
+      { expiresIn: 600 },
+    );
+
+    return { access_token: access_token, refresh_token: refresh_token };
   }
 }

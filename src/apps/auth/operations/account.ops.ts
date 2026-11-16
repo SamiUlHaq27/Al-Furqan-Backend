@@ -9,7 +9,7 @@ import {
 } from '../utilities';
 
 @Injectable()
-export class RegisterOperation {
+export class AccountOperation {
   constructor(
     @InjectRepository(AuthEntity)
     private readonly auth_repository: Repository<AuthEntity>,

@@ -1,2 +1,2 @@
-export * from './otp.dto';
-export * from './register.dto';
+export * from './mfa.dto';
+export * from './account.dto';

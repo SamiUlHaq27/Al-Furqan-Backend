@@ -1,3 +1,3 @@
 export * from './auth.feature';
-export * from './register.feature';
-export * from './otp.feature';
+export * from './account.feature';
+export * from './mfa.feature';
