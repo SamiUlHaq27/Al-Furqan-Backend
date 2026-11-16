@@ -19,10 +19,12 @@ export class AccountOperation {
     const existing_user = await this.auth_repository.findOne({
       where: { email: user?.email },
     });
-    if (existing_user)
-      return new UserAlreadyExistException({
+    if (existing_user) {
+      return new UserAlreadyExistException<AuthEntity>({
         message: 'User email already exist',
+        data: existing_user,
       });
+    }
 
     return true;
   }

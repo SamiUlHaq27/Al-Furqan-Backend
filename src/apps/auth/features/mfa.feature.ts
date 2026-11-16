@@ -2,8 +2,9 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { MFAOperation } from '../operations/mfa.ops';
 import {
   InvalidOTPException,
+  OTP_PURPOSE,
   OTPExpiredException,
-  UserRegistrationJwtPayloadInt,
+  VerificationLinkJwtPayloadInt,
   VerifySignupEmailOTPBodyDto,
   VerifySignupEmailTokenBodyDto,
 } from '../utilities';
@@ -17,17 +18,20 @@ export class MFAFeature {
   private readonly logger = new AlFurqanLogger(this.constructor.name);
 
   constructor(
-    private readonly otp_operation: MFAOperation,
+    private readonly mfa_operation: MFAOperation,
     private readonly register_operation: AccountOperation,
   ) {}
 
   async verifySignupEmailOtp(otp: VerifySignupEmailOTPBodyDto) {
-    const is_valid = await this.otp_operation.verifyOTP(
+    if (otp?.purpose !== OTP_PURPOSE.USER_REGISTRATION) {
+      throw new BadRequestException('Invalid otp purpose.');
+    }
+
+    const is_valid = await this.mfa_operation.verifyOTP(
       otp?.email,
       otp?.code,
-      otp?.purpose,
+      OTP_PURPOSE.USER_REGISTRATION,
     );
-
     if (
       is_valid instanceof InvalidOTPException ||
       is_valid instanceof OTPExpiredException
@@ -35,17 +39,14 @@ export class MFAFeature {
       throw new BadRequestException(is_valid?.message);
     }
 
-    if (otp?.purpose === 'user_registration') {
-      await this.register_operation.enableAuthType(
-        {
-          key: 'email',
-          value: otp?.email,
-        },
-        'password',
-      );
-    } else {
-      throw new BadRequestException('Invalid OTP');
-    }
+    await this.register_operation.enableAuthType(
+      {
+        key: 'email',
+        value: otp?.email,
+      },
+      'password',
+    );
+
     return true;
   }
 
@@ -54,7 +55,7 @@ export class MFAFeature {
       const decoded = jwt.verify(
         bd?.jwt,
         await getSecretValue('JWT_VERIFICATION_URL_SECRET'),
-      ) as UserRegistrationJwtPayloadInt;
+      ) as VerificationLinkJwtPayloadInt;
       await this.register_operation.enableAuthType(
         { key: 'email', value: decoded?.email },
         'password',

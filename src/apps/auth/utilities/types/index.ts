@@ -1,2 +1,2 @@
 export * from './auth.type';
-export * from './otp.type';
+export * from './mfa.type';

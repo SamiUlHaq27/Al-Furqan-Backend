@@ -1,21 +1,29 @@
-import { Injectable } from '@nestjs/common';
-import { AuthJwtTokenPayloadInt, LoginWithPasswordBodyDto } from '../utilities';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { LoginWithPasswordBodyDto, verifyPassword } from '../utilities';
 import { AuthOperation } from '../operations/auth.ops';
-import jwt from 'jsonwebtoken';
-import { getSecretValue } from '@common/utilities/helpers';
 
 @Injectable()
 export class AuthFeature {
   constructor(private readonly auth_operation: AuthOperation) {}
 
   async loginWithPassword(credentials: LoginWithPasswordBodyDto) {
-    const auth = await this.auth_operation.verifyPasswordLogin(
-      credentials?.email,
-      credentials?.password,
-    );
-
-    if (auth instanceof Error) {
+    const auth = await this.auth_operation.getAuth(credentials?.email);
+    if (auth instanceof NotFoundException) {
       throw auth;
+    }
+    if (!auth?.password || !auth?.enabled_auth_types?.includes('password')) {
+      throw new ForbiddenException(
+        'Login with password is not setup please try resetting password or add password from account security settings.',
+      );
+    }
+    const is_valid_password = verifyPassword(credentials?.password, auth?.password);
+    if (!is_valid_password) {
+      return new BadRequestException('Invalid credentials.');
     }
 
     const tokens = await this.auth_operation.generateTokens(auth);
