@@ -4,3 +4,4 @@
 4. Disabled internal module imports (pending)
 5. Prefer non-relative imports
 6. Disabled eslint for using oxlint
+7. Added swagger for OpenAPI Docs
