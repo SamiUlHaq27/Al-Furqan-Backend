@@ -7,6 +7,7 @@ import {
   UnableToCreateUniqueOTP,
   RegisterPasswordAccountBodyDto,
   UserAlreadyExistException,
+  TOKEN_PURPOSE,
 } from '../utilities';
 import { AccountOperation } from '../operations';
 import { MFAOperation } from '../operations/mfa.ops';
@@ -52,7 +53,10 @@ export class AccountFeature {
     }
 
     const verification_link =
-      await this.mfa_operation.createEmailVerificationLink(user_data?.email);
+      await this.mfa_operation.createEmailVerificationLink({
+        purpose: TOKEN_PURPOSE.USER_REGISTRATION,
+        email: user_data?.email,
+      });
 
     const event_data: EmailEventData = {
       to: [user_data?.email],
