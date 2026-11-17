@@ -39,6 +39,7 @@ export class EmailFeature {
     if (
       email_event?.data?.event === EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION
     ) {
+      console.log()
       rendered = compiled({
         appName: 'Al-Furqan',
         currentYear: new Date().getFullYear(),

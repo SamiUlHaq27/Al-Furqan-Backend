@@ -1,6 +1,11 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { MFAOperation } from '../operations/mfa.ops';
 import {
+  AUTH_LOG_EVENTS,
   InvalidOTPException,
   OTP_PURPOSE,
   OTPExpiredException,
@@ -39,13 +44,20 @@ export class MFAFeature {
       throw new BadRequestException(is_valid?.message);
     }
 
-    await this.register_operation.enableAuthType(
+    const res = await this.register_operation.enableAuthType(
       {
         key: 'email',
         value: otp?.email,
       },
       'password',
     );
+    if (res instanceof NotFoundException) {
+      this.logger.error(
+        AUTH_LOG_EVENTS.USER_NOT_FOUND_WITH_OTP_EMAIL,
+        `The user not found with OTP email ${otp?.email}.`,
+      );
+      throw new BadRequestException('Invalid OTP');
+    }
 
     return true;
   }

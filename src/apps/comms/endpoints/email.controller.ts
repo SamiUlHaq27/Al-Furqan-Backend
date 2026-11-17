@@ -10,6 +10,7 @@ export class EmailController {
 
   @OnEvent(EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION)
   async handleOrderCreatedEvent(payload: EmailEventData) {
+    console.log(JSON.stringify(payload));
     await this.email_feature.sendEmail(payload);
   }
 }

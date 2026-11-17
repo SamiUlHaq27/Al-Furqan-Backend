@@ -11,8 +11,10 @@ export function verifyPassword(
   actual_password: string,
   hashed_password: string,
 ) {
-  const salt = hashed_password?.split(':')?.at(1);
+  const salt = hashed_password?.split(':')?.at(0);
+  const hash = hashed_password?.split(':')?.at(1);
+
   const value_to_hash = `${salt}:${actual_password}`;
-  const hash = createHash('sha256').update(value_to_hash).digest('hex');
-  return hash === hashed_password;
+  const current_hash = createHash('sha256').update(value_to_hash).digest('hex');
+  return current_hash === hash;
 }

@@ -18,4 +18,5 @@ export const TOKEN_PURPOSE = {
 
 export const AUTH_LOG_EVENTS = {
   TOO_MANY_OTP_TRIES: 'AUT001',
+  USER_NOT_FOUND_WITH_OTP_EMAIL: 'AUT002',
 } as const;

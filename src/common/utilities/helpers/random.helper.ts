@@ -15,7 +15,7 @@ export function getRandomValue(
 
   let result = '';
   for (let i = 0; i < length; i++) {
-    result += result?.at(Math.floor(Math.random() * source?.length)) ?? '-';
+    result += source?.at(Math.floor(Math.random() * source?.length)) ?? '-';
   }
   return result;
 }

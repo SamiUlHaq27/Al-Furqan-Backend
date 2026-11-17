@@ -23,7 +23,7 @@ export class AuthFeature {
     }
     const is_valid_password = verifyPassword(credentials?.password, auth?.password);
     if (!is_valid_password) {
-      return new BadRequestException('Invalid credentials.');
+      throw new BadRequestException('Invalid credentials.');
     }
 
     const tokens = await this.auth_operation.generateTokens(auth);

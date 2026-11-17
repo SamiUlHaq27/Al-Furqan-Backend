@@ -45,9 +45,11 @@ export class AccountOperation {
     const auth = await this.auth_repository.findOne({
       where: { [filter?.key]: filter?.value },
     });
-    if (!auth) throw new NotFoundException(`User not found.`);
+    if (!auth) return new NotFoundException(`User not found.`);
 
     const new_auth_types = [...(auth?.enabled_auth_types ?? []), auth_type];
     auth.enabled_auth_types = [...new Set(new_auth_types)];
+    await this.auth_repository.save(auth);
+    return auth;
   }
 }
