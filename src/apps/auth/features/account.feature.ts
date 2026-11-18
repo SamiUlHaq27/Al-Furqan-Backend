@@ -34,7 +34,7 @@ export class AccountFeature {
       is_valid instanceof UserAlreadyExistException &&
       is_valid?.data?.enabled_auth_types?.length
     ) {
-      throw new ConflictException('User already exists.');
+      return  new ConflictException('User already exists.');
     }
     const auth = await this.account_operation.saveUserAuth(user_data);
 
@@ -49,7 +49,7 @@ export class AccountFeature {
         'Failed to find new otp code after many tries',
         { user: { email: user_data?.email } },
       );
-      throw new ServiceUnavailableException('Failed to create otp.');
+      return new ServiceUnavailableException('Failed to create otp.');
     }
 
     const verification_link =

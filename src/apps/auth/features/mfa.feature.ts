@@ -29,7 +29,7 @@ export class MFAFeature {
 
   async verifySignupEmailOtp(otp: VerifySignupEmailOTPBodyDto) {
     if (otp?.purpose !== OTP_PURPOSE.USER_REGISTRATION) {
-      throw new BadRequestException('Invalid otp purpose.');
+      return new BadRequestException('Invalid otp purpose.');
     }
 
     const is_valid = await this.mfa_operation.verifyOTP(
@@ -41,7 +41,7 @@ export class MFAFeature {
       is_valid instanceof InvalidOTPException ||
       is_valid instanceof OTPExpiredException
     ) {
-      throw new BadRequestException(is_valid?.message);
+      return new BadRequestException(is_valid?.message);
     }
 
     const res = await this.register_operation.enableAuthType(
@@ -56,7 +56,7 @@ export class MFAFeature {
         AUTH_LOG_EVENTS.USER_NOT_FOUND_WITH_OTP_EMAIL,
         `The user not found with OTP email ${otp?.email}.`,
       );
-      throw new BadRequestException('Invalid OTP');
+      return new BadRequestException('Invalid OTP');
     }
 
     return true;
@@ -74,7 +74,7 @@ export class MFAFeature {
       );
       return true;
     } catch {
-      throw new BadRequestException('Invalid token');
+      return new BadRequestException('Invalid token');
     }
   }
 }

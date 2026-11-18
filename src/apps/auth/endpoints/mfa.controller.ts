@@ -10,14 +10,20 @@ export class MFAController {
   constructor(private readonly mfa_feature: MFAFeature) {}
 
   @Post('otp/signup-email')
-  async verifySignupEmailOTP(@Body() bd: VerifySignupEmailOTPBodyDto) {
+  async verifySignupEmailOTP(
+    @Body() bd: VerifySignupEmailOTPBodyDto,
+  ): Promise<{ success: boolean }> {
     const res = await this.mfa_feature.verifySignupEmailOtp(bd);
+    if (res instanceof Error) throw res;
     return { success: res };
   }
 
   @Post('token/signup-email')
-  async verifySignupEmailToken(@Body() bd: VerifySignupEmailTokenBodyDto) {
+  async verifySignupEmailToken(
+    @Body() bd: VerifySignupEmailTokenBodyDto,
+  ): Promise<{ success: boolean }> {
     const res = await this.mfa_feature.verifySignupEmailToken(bd);
+    if (res instanceof Error) throw res;
     return { success: res };
   }
 }

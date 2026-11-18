@@ -6,9 +6,14 @@ import { AccountOperation } from './operations';
 import { AuthFeature, MFAFeature, AccountFeature } from './features';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthEntities } from '@auth';
+import { PassportModule } from '@nestjs/passport';
+import { LocalStrategy } from './passport-strategies';
 
 @Module({
-  imports: [TypeOrmModule.forFeature(Object.values(AuthEntities))],
+  imports: [
+    TypeOrmModule.forFeature(Object.values(AuthEntities)),
+    PassportModule,
+  ],
   controllers: [AuthController, MFAController, RegisterController],
   providers: [
     AuthFeature,
@@ -17,6 +22,7 @@ import { AuthEntities } from '@auth';
     MFAOperation,
     AccountFeature,
     AccountOperation,
+    LocalStrategy,
   ],
 })
 export class AuthModule {}

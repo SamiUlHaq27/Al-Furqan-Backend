@@ -1,14 +1,23 @@
-import { Body, Controller, Post } from '@nestjs/common';
-import { LoginWithPasswordBodyDto } from '../utilities';
+import { Controller, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  LocalStrategyReturnType,
+  PasswordLoginReqBodyDto,
+  PasswordLoginResDto,
+} from '../utilities';
 import { AuthFeature } from '../features';
+import { AuthGuard } from '@nestjs/passport';
+import { ApiBody } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth_feature: AuthFeature) {}
 
-  @Post('password-login')
-  async loginWithPassword(@Body() bd: LoginWithPasswordBodyDto) {
-    const res = await this.auth_feature.loginWithPassword(bd);
-    return { data: res };
+  @Post('login')
+  @UseGuards(AuthGuard('local'))
+  @ApiBody({ type: PasswordLoginReqBodyDto })
+  async login(
+    @Req() req: Request & { user: LocalStrategyReturnType },
+  ): Promise<PasswordLoginResDto> {
+    return new PasswordLoginResDto(req.user);
   }
 }

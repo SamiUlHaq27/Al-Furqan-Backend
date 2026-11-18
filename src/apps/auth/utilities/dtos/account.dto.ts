@@ -8,4 +8,19 @@ export class RegisterPasswordAccountBodyDto {
   password: string;
 }
 
-export class LoginWithPasswordBodyDto extends RegisterPasswordAccountBodyDto {}
+/** Passport.js requires strict naming */
+export class PasswordLoginReqBodyDto {
+  @IsEmail()
+  username: string;
+
+  @IsString()
+  password: string;
+}
+
+export class PasswordLoginResDto {
+  data: { access_token: string; refresh_token: string };
+
+  constructor(data: { access_token: string; refresh_token: string }) {
+    Object.assign(this.data, data);
+  }
+}

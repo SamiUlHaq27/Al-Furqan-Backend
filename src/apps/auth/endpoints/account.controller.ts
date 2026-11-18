@@ -10,7 +10,8 @@ export class RegisterController {
   async registerPasswordBasedAccount(
     @Body() bd: RegisterPasswordAccountBodyDto,
   ) {
-    await this.account_feature.registerPasswordUser(bd);
+    const res = await this.account_feature.registerPasswordUser(bd);
+    if (res instanceof Error) throw res;
     return { success: true };
   }
 }
