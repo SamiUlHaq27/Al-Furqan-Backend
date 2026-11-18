@@ -38,4 +38,8 @@ export const ENV_SCHEMA = z.object({
   JWT_REFRESH_TOKEN_SECRET: z
     .string()
     .default('a/4JEL0KlCCVwAxHE6SDw74eyiwPv2fp7iw4/F1QsDQ=='),
+
+  GOOGLE_OAUTH2_CLIENT_ID: z.string(),
+  GOOGLE_OAUTH2_CLIENT_SECRET: z.string(),
+  GOOGLE_OAUTH2_CALLBACK_URL: z.string(),
 });

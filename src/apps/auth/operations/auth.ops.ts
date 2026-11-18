@@ -23,6 +23,24 @@ export class AuthOperation {
     return auth;
   }
 
+  async getOrCreateGoogleAuth(email: string) {
+    let auth = await this.auth_repository.findOne({
+      where: { email: email },
+    });
+    if (!auth) {
+      auth = await this.auth_repository.save({
+        email: email,
+        enabled_auth_types: ['google-oauth2'],
+      });
+    }
+    if (!auth?.enabled_auth_types?.includes('google-oauth2')) {
+      auth.enabled_auth_types = (auth?.enabled_auth_types || []).concat(
+        'google-oauth2',
+      );
+    }
+    return auth;
+  }
+
   async generateTokens(auth: AuthEntity) {
     const tokens_payload: AuthJwtTokenPayloadInt = { auth_id: auth?.id };
     const access_token = jwt.sign(

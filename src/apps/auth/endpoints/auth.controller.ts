@@ -1,23 +1,41 @@
-import { Controller, Post, Req, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Query, Req, UseGuards } from '@nestjs/common';
 import {
-  LocalStrategyReturnType,
+  GoogleAuthenticateReqQueryDto,
+  PassportStrategyReturnType,
+  PASSPORT_STRATEGIES,
   PasswordLoginReqBodyDto,
-  PasswordLoginResDto,
+  LoginResBodyDto,
 } from '../utilities';
 import { AuthFeature } from '../features';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBody } from '@nestjs/swagger';
+import { success } from 'zod';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth_feature: AuthFeature) {}
 
   @Post('login')
-  @UseGuards(AuthGuard('local'))
+  @UseGuards(AuthGuard(PASSPORT_STRATEGIES.LOCAL))
   @ApiBody({ type: PasswordLoginReqBodyDto })
-  async login(
-    @Req() req: Request & { user: LocalStrategyReturnType },
-  ): Promise<PasswordLoginResDto> {
-    return new PasswordLoginResDto(req.user);
+  async signinWithPassword(
+    @Req() req: Request & { user: PassportStrategyReturnType },
+  ): Promise<LoginResBodyDto> {
+    return new LoginResBodyDto(req?.user);
+  }
+
+  @Get('google')
+  @UseGuards(AuthGuard(PASSPORT_STRATEGIES.GOOGLE_OAUTH2))
+  async signinWithGoogle() {
+    return;
+  }
+
+  @Get('google/callback')
+  @UseGuards(AuthGuard(PASSPORT_STRATEGIES.GOOGLE_OAUTH2))
+  async signinWithGoogleCallback(
+    @Query() qry: GoogleAuthenticateReqQueryDto,
+    @Req() req: Request & { user: PassportStrategyReturnType },
+  ): Promise<LoginResBodyDto> {
+    return new LoginResBodyDto(req?.user);
   }
 }

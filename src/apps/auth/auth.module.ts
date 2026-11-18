@@ -7,7 +7,7 @@ import { AuthFeature, MFAFeature, AccountFeature } from './features';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthEntities } from '@auth';
 import { PassportModule } from '@nestjs/passport';
-import { LocalStrategy } from './passport-strategies';
+import { GoogleStrategy, LocalStrategy } from './passport-strategies';
 
 @Module({
   imports: [
@@ -23,6 +23,7 @@ import { LocalStrategy } from './passport-strategies';
     AccountFeature,
     AccountOperation,
     LocalStrategy,
+    GoogleStrategy,
   ],
 })
 export class AuthModule {}

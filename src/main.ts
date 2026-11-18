@@ -16,7 +16,6 @@ async function configure(app: INestApplication) {
 
   app.enableVersioning({
     type: VersioningType.HEADER,
-    defaultVersion: '0.1',
     header: 'x-api-version',
   });
   app.setGlobalPrefix('api');

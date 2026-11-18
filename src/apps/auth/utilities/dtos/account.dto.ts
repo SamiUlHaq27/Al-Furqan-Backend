@@ -1,4 +1,4 @@
-import { IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
 
 export class RegisterPasswordAccountBodyDto {
   @IsEmail()
@@ -17,10 +17,29 @@ export class PasswordLoginReqBodyDto {
   password: string;
 }
 
-export class PasswordLoginResDto {
+export class LoginResBodyDto {
   data: { access_token: string; refresh_token: string };
 
   constructor(data: { access_token: string; refresh_token: string }) {
-    Object.assign(this.data, data);
+    this.data = data;
   }
+}
+
+/** Passport.js requires strict naming */
+export class GoogleAuthenticateReqQueryDto {
+  @IsString()
+  @IsNotEmpty()
+  iss: string;
+
+  @IsString()
+  @IsNotEmpty()
+  code: string;
+
+  @IsString()
+  @IsNotEmpty()
+  scope: string;
+
+  @IsString()
+  @IsNotEmpty()
+  prompt: string;
 }

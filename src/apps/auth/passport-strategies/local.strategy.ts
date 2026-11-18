@@ -2,10 +2,13 @@ import { Strategy } from 'passport-local';
 import { PassportStrategy } from '@nestjs/passport';
 import { Injectable } from '@nestjs/common';
 import { AuthFeature } from '../features';
-import { LocalStrategyReturnType } from '../utilities';
+import { PassportStrategyReturnType, PASSPORT_STRATEGIES } from '../utilities';
 
 @Injectable()
-export class LocalStrategy extends PassportStrategy(Strategy) {
+export class LocalStrategy extends PassportStrategy(
+  Strategy,
+  PASSPORT_STRATEGIES.LOCAL,
+) {
   constructor(private auth_feature: AuthFeature) {
     super();
   }
@@ -13,13 +16,13 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
   async validate(
     username: string,
     password: string,
-  ): Promise<LocalStrategyReturnType> {
-    const user = await this.auth_feature.loginWithPassword({
+  ): Promise<PassportStrategyReturnType> {
+    const tokens = await this.auth_feature.loginWithPassword({
       username: username,
       password: password,
     });
-    if (user instanceof Error) throw user;
+    if (tokens instanceof Error) throw tokens;
 
-    return user;
+    return tokens;
   }
 }

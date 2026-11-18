@@ -32,4 +32,10 @@ export class AuthFeature {
     const tokens = await this.auth_operation.generateTokens(auth);
     return tokens;
   }
+
+  async loginOrSignupWithGoogle(email: string) {
+    const auth = await this.auth_operation.getOrCreateGoogleAuth(email);
+    const tokens = await this.auth_operation.generateTokens(auth);
+    return tokens;
+  }
 }
