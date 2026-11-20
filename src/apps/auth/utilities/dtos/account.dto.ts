@@ -18,9 +18,17 @@ export class PasswordLoginReqBodyDto {
 }
 
 export class LoginResBodyDto {
-  data: { access_token: string; refresh_token: string };
+  data: {
+    access_token: string;
+    refresh_token: string;
+    user?: { name: string; profile_picture: string };
+  };
 
-  constructor(data: { access_token: string; refresh_token: string }) {
+  constructor(data: {
+    access_token: string;
+    refresh_token: string;
+    user?: { name: string; profile_picture: string };
+  }) {
     this.data = data;
   }
 }

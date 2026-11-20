@@ -3,7 +3,7 @@ import { RegisterPasswordAccountBodyDto } from '../utilities';
 import { AccountFeature } from '../features';
 
 @Controller('auth/account')
-export class RegisterController {
+export class AccountController {
   constructor(private readonly account_feature: AccountFeature) {}
 
   @Post('password-based')

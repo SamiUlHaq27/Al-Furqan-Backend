@@ -1,6 +1,7 @@
 export type PassportStrategyReturnType = {
   access_token: string;
   refresh_token: string;
+  user?: { name: string; profile_picture: string };
 };
 
 export type GoogleOAuth2Profile = {

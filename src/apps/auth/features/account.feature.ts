@@ -9,8 +9,7 @@ import {
   UserAlreadyExistException,
   TOKEN_PURPOSE,
 } from '../utilities';
-import { AccountOperation } from '../operations';
-import { MFAOperation } from '../operations/mfa.ops';
+import { AccountOperation, MFAOperation } from '../operations';
 import { AlFurqanLogger } from '@common/classes';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { EMAIL_EVENTS, EmailEventData } from '@comms';

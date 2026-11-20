@@ -13,9 +13,9 @@ export class AuthOperation {
     private readonly auth_repository: Repository<AuthEntity>,
   ) {}
 
-  async getAuth(email: string) {
+  async getAuth(filters: { email: string } | { id: number }) {
     const auth = await this.auth_repository.findOne({
-      where: { email: email },
+      where: filters,
     });
     if (!auth) {
       return new NotFoundException('User auth not found.');

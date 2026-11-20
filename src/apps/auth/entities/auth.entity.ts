@@ -22,7 +22,7 @@ export class AuthEntity {
   @Column({ type: 'character varying', array: true, default: '{}' })
   enabled_auth_types: AuthType[];
 
-  @OneToOne(() => UserEntity)
+  @OneToOne(() => UserEntity, (user) => user?.auth)
   @JoinColumn({ name: 'user_id' })
   user: UserEntity;
 }

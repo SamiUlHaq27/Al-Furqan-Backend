@@ -3,7 +3,6 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { MFAOperation } from '../operations/mfa.ops';
 import {
   AUTH_LOG_EVENTS,
   InvalidOTPException,
@@ -14,7 +13,7 @@ import {
   VerifySignupEmailTokenBodyDto,
 } from '../utilities';
 import { AlFurqanLogger } from '@common/classes';
-import { AccountOperation } from '../operations';
+import { AccountOperation, MFAOperation } from '../operations';
 import jwt from 'jsonwebtoken';
 import { getSecretValue } from '@common/utilities/helpers';
 
