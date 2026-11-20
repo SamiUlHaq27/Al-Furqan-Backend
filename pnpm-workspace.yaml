@@ -1,0 +1,9 @@
+allowBuilds:
+  '@swc/core': false
+  builds: true
+  unrs-resolver: false
+permissions:
+  '@scarf/scarf':
+    build: false
+  builds:
+    skills: true
