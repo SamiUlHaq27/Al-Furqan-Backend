@@ -10,10 +10,12 @@ export const OTP_STATUSES = {
 
 export const OTP_PURPOSE = {
   USER_REGISTRATION: 'user_registration',
+  RESET_PASSWORD: 'reset_password',
 } as const;
 
 export const TOKEN_PURPOSE = {
   USER_REGISTRATION: 'user_registration',
+  RESET_PASSWORD: 'reset_password',
 } as const;
 
 export const AUTH_LOG_EVENTS = {

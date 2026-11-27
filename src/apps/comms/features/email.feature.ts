@@ -5,8 +5,9 @@ import {
   UserSignupEmailVerificationEmailTemplateInt,
 } from '../utilities/types';
 import {
+  COMMS_LOG_EVENTS,
   EMAIL_DEFAULTS,
-  EMAIL_EVENTS,
+  EMAIL_TYPE,
   EMAIL_TEMPLATES,
 } from '../utilities/constants';
 import {
@@ -28,18 +29,22 @@ export class EmailFeature {
   async sendEmail(email_event: EmailEventData) {
     const email_template = await this.getTemplate(email_event?.data?.event);
     if (email_template instanceof EmailTemplateNotDefinedException) {
-      this.logger.error('COM001', email_template?.message, {
-        email: { event: email_event?.data?.event, to: email_event?.to },
-      });
+      this.logger.error(
+        COMMS_LOG_EVENTS.EMAIL_TEMPLATE_NOT_DEFINED,
+        email_template?.message,
+        { email: { event: email_event?.data?.event, to: email_event?.to } },
+      );
       return false;
     }
 
     const compiled = handlebars.compile(email_template);
     let rendered: string;
     if (
-      email_event?.data?.event === EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION
+      [
+        EMAIL_TYPE.USER_SIGNUP_EMAIL_CONFIRMATION,
+        EMAIL_TYPE.USER_RESET_PASSWORD,
+      ].includes(email_event?.data?.event)
     ) {
-      console.log()
       rendered = compiled({
         appName: 'Al-Furqan',
         currentYear: new Date().getFullYear(),
@@ -59,12 +64,19 @@ export class EmailFeature {
     const res = this.email_operations.sendEmail({
       to: email_event?.to,
       subject:
-        EMAIL_DEFAULTS[EMAIL_EVENTS.USER_SIGNUP_EMAIL_CONFIRMATION].subject,
+        email_event?.subject ??
+        EMAIL_DEFAULTS[EMAIL_TYPE.USER_SIGNUP_EMAIL_CONFIRMATION]?.subject ??
+        'Al-Furqan',
       html: rendered,
     });
 
     if (res instanceof NodeMailerExceptionException) {
-      this.logger.error('COM002', res?.message, res?.data, ['email', 'failed']);
+      this.logger.error(
+        COMMS_LOG_EVENTS.FAILED_TO_SEND_EMAIL,
+        res?.message,
+        res?.data,
+        ['email', 'failed'],
+      );
       return false;
     }
 
@@ -72,7 +84,7 @@ export class EmailFeature {
   }
 
   private async getTemplate(
-    event: (typeof EMAIL_EVENTS)[keyof typeof EMAIL_EVENTS],
+    event: (typeof EMAIL_TYPE)[keyof typeof EMAIL_TYPE],
   ) {
     const template_name = EMAIL_TEMPLATES[event];
     if (!template_name) {
