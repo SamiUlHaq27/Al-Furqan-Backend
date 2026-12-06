@@ -25,7 +25,7 @@ export class AlFurqanLogger {
       request_id: ASYNC_LOCAL_STORAGE?.getStore()?.request_id,
       tags: [this.context].concat(data?.tags ?? []),
       message: data?.message,
-      data: JSON.parse(JSON.stringify(data)),
+      data: JSON.parse(JSON.stringify(data?.data)),
     };
   }
 

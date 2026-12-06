@@ -8,7 +8,12 @@
     "deleteOutDir": true,
     "assets": [
       {
-        "include": "**/*.tmp.hbs",
+        "include": "static/**/*.*",
+        "outDir": "dist",
+        "watchAssets": true
+      },
+      {
+        "include": "public/**/*.*",
         "outDir": "dist",
         "watchAssets": true
       }
