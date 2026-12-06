@@ -60,3 +60,4 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 *-migration.ts
 temp.js
+src/metadata.ts
