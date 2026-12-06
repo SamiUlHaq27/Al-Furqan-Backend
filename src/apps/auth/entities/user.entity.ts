@@ -20,7 +20,7 @@ export class UserEntity {
   @Column()
   profile_picture: string;
 
-  @OneToOne(() => AuthEntity)
+  @OneToOne(() => AuthEntity, (auth) => auth?.user)
   auth: Awaited<AuthEntity>;
 
   @CreateDateColumn({ type: 'timestamptz' })

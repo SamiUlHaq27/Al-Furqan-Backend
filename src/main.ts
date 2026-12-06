@@ -1,7 +1,6 @@
 process.env.TZ = 'UTC';
 
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
 import {
   INestApplication,
   ValidationPipe,
@@ -9,7 +8,8 @@ import {
 } from '@nestjs/common';
 import { SwaggerModule } from '@nestjs/swagger';
 import { getSwaggerConfig } from '@common/configs';
-import { AppConstants } from '@common/classes/app.class.js';
+import { AppModule } from './app.module';
+import { AppConstants } from '@common/classes';
 
 async function configure(app: INestApplication) {
   AppConstants.ROOT_DIR = import.meta.dirname;

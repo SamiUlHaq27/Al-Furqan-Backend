@@ -44,9 +44,7 @@ export class GoogleStrategy extends PassportStrategy(
     refreshToken: string,
     profile: GoogleOAuth2Profile,
   ): Promise<PassportStrategyReturnType> {
-    const tokens = await this.auth_feature.loginOrSignupWithGoogle(
-      profile?._json?.email,
-    );
-    return tokens;
+    const res = await this.auth_feature.loginOrSignupWithGoogle(profile);
+    return res;
   }
 }

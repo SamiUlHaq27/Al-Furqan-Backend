@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AuthController, MFAController, RegisterController } from './endpoints';
+import { AuthController, AccountController, UserController } from './endpoints';
 import { AuthOperation } from './operations/auth.ops';
 import { MFAOperation } from './operations/mfa.ops';
-import { AccountOperation } from './operations';
-import { AuthFeature, MFAFeature, AccountFeature } from './features';
+import { AccountOperation, UserOperation } from './operations';
+import { AuthFeature, AccountFeature, UserFeature } from './features';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthEntities } from '@auth';
 import { PassportModule } from '@nestjs/passport';
@@ -14,14 +14,15 @@ import { GoogleStrategy, LocalStrategy } from './passport-strategies';
     TypeOrmModule.forFeature(Object.values(AuthEntities)),
     PassportModule,
   ],
-  controllers: [AuthController, MFAController, RegisterController],
+  controllers: [AuthController, AccountController, UserController],
   providers: [
     AuthFeature,
     AuthOperation,
-    MFAFeature,
     MFAOperation,
     AccountFeature,
     AccountOperation,
+    UserFeature,
+    UserOperation,
     LocalStrategy,
     GoogleStrategy,
   ],

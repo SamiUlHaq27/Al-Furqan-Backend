@@ -19,6 +19,9 @@ export class MFAOperation {
     private readonly otp_repository: Repository<OTPEntity>,
   ) {}
 
+  /**
+   * @param target The target email or phone number
+   */
   async createOTP(
     target: string,
     purpose: (typeof OTP_PURPOSE)[keyof typeof OTP_PURPOSE],
@@ -87,5 +90,15 @@ export class MFAOperation {
     await this.otp_repository.save(otp);
 
     return true;
+  }
+
+  async otpSentInLast(target: string, minutes: number) {
+    const date = new Date();
+    date.setMinutes(date.getMinutes() - minutes);
+    const otp_count = await this.otp_repository.count({
+      where: { target: target, created_at: MoreThan(date) },
+    });
+
+    return otp_count;
   }
 }

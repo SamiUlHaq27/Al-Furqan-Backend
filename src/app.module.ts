@@ -1,13 +1,19 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { DatabaseModule } from '@common/database';
 import { ConfigModule } from '@nestjs/config';
-import { ENV_SCHEMA } from '@common/utilities/types/schemas/index.js';
-import { AuthModule } from '@auth';
+import { AUTH_PUBLIC_ROUTES, AuthModule } from '@auth';
 import { MediaModule } from '@media';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { CommsModule } from '@comms';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { ENV_SCHEMA } from '@common/utilities/types/schemas';
+import { JwtMiddleware } from '@common/policies';
 
 @Module({
   imports: [
@@ -24,4 +30,11 @@ import { CommsModule } from '@comms';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(JwtMiddleware)
+      .exclude(...AUTH_PUBLIC_ROUTES)
+      .forRoutes('*path');
+  }
+}

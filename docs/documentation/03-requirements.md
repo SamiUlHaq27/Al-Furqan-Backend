@@ -2,6 +2,14 @@
 
 ## Functional Requirements
 
+### Authentication
+
+- **[FR-AUTH-001]**: The user should be able to register an account using email, password or google based signin.
+- **[FR-AUTH-002]**: The authenticated user should be able to add other authentication methods after creating account.
+- **[FR-AUTH-003]**: The user should be able to login using authentication methods added to his account.
+- **[FR-AUTH-004]**: The user should be able to reset his account password after authenticating with any method or by using OTP sent to his email.
+- **[FR-AUTH-005]**: The user should be able to remove authentication methods until only one method is remaining.
+
 ### Discussion
 
 - **[FR-DISC-001]**: Registered user should be able to create a discussion.
@@ -14,6 +22,7 @@
 ## Non-Functional Requirements
 
 ### Discussion
+
 - **[NFR-DISC-001]**: The discussion should not be just random text.
 - **[NFR-DISC-002]**: The discussion must contain a clear question.
 - **[NFR-DISC-003]**: The discussion should not be just random text.
