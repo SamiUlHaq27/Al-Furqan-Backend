@@ -42,4 +42,8 @@ export const ENV_SCHEMA = z.object({
   GOOGLE_OAUTH2_CLIENT_ID: z.string(),
   GOOGLE_OAUTH2_CLIENT_SECRET: z.string(),
   GOOGLE_OAUTH2_CALLBACK_URL: z.string(),
+
+  POSTMAN_API_KEY: z.string().default('0000'),
+  POSTMAN_SPEC_ID: z.string().default('0000'),
+  POSTMAN_SPEC_FILE_PATH: z.string().default('0000'),
 });

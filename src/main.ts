@@ -11,7 +11,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import { getSwaggerConfig } from '@common/configs';
 import { AppModule } from './app.module';
 import { AppConstants } from '@common/classes';
-import { apiReference } from '@scalar/nestjs-api-reference';
+import { syncWithPostman } from '@common/utilities';
 
 const logger = new Logger('MAIN');
 
@@ -26,44 +26,12 @@ async function configure(app: INestApplication) {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
   if (process.env.NODE_ENV === 'development') {
-    // app.use(
-    //   '/docs',
-    //   helmet({
-    //     crossOriginEmbedderPolicy: false,
-    //     contentSecurityPolicy: {
-    //       directives: {
-    //         defaultSrc: ["'self'"],
-    //         scriptSrc: [
-    //           "'self'",
-    //           "'unsafe-inline'",
-    //           'https://cdn.jsdelivr.net',
-    //         ],
-    //         styleSrc: [
-    //           "'self'",
-    //           "'unsafe-inline'",
-    //           'https://cdn.jsdelivr.net',
-    //           'https://googleapis.com',
-    //         ],
-    //         fontSrc: [
-    //           "'self'",
-    //           'https://gstatic.com',
-    //           'https://scalar.com',
-    //           'data:',
-    //         ],
-    //         imgSrc: ["'self'", 'data:', 'https://cdn.jsdelivr.net'],
-    //         connectSrc: ["'self'", 'https://cdn.jsdelivr.net'],
-    //       },
-    //     },
-    //   }),
-    // );
-
-    const document = SwaggerModule.createDocument(app, getSwaggerConfig());
-    app.use(
-      '/docs',
-      apiReference({
-        content: document,
-      }),
-    );
+    const document = SwaggerModule.createDocument(app, getSwaggerConfig(), {
+      operationIdFactory: (controllerKey: string, methodKey: string) =>
+        methodKey.charAt(0).toUpperCase() + methodKey.slice(1),
+    });
+    SwaggerModule.setup('docs', app, document);
+    syncWithPostman(document);
   } else {
     app.useSecurityHeaders();
 
